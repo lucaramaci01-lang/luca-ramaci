@@ -34,13 +34,13 @@
   </section>
 
   <section>
-    <div class="container">
+    <div class="container" id="leave-review">
       <h2 class="section-title">Student Reviews</h2>
       <p class="section-subtitle">Share your experience training with Luca</p>
 
       <div id="reviewsList" class="testimonials-grid"></div>
 
-      <div class="new-post-form" style="margin-top: 60px;">
+      <div id="leave-review" class="new-post-form" style="margin-top: 60px;">
         <h3 style="margin-bottom: 15px; font-weight: 500;">Write a Review</h3>
         <input type="text" id="reviewName" placeholder="Your Name">
         <select id="reviewType">
@@ -70,11 +70,7 @@
       document.getElementById('navLinks').classList.toggle('active');
     });
 
-    let reviews = JSON.parse(localStorage.getItem('lucaReviews')) || [
-      { name: "Brett", type: "Group Class", text: "Luca’s attention to detail is on another level. He breaks everything down so clearly that even complex positions become simple.", date: "2026-11-20" },
-      { name: "Austin", type: "Private Lesson", text: "As a beginner, walking into class was intimidating. Luca made the environment welcoming and focused on fundamentals.", date: "2026-11-18" },
-      { name: "Kevin", type: "Training Experience", text: "Professor Luca is the real deal. Technical, patient, and competitive. You can tell he cares about every student’s improvement.", date: "2026-11-15" }
-    ];
+    let reviews = JSON.parse(localStorage.getItem('lucaReviews')) || [];
 
     function saveReviews() {
       localStorage.setItem('lucaReviews', JSON.stringify(reviews));
