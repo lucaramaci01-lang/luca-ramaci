@@ -44,6 +44,7 @@
         <h3 style="margin-bottom: 15px; font-weight: 500;">Ask a Question</h3>
         <input type="text" id="qaName" placeholder="Your Name">
         <input type="text" id="qaQuestion" placeholder="Your question">
+        <input type="url" id="qaVideo" placeholder="Video link (YouTube, Instagram, etc.) — optional">
         <textarea id="qaDetails" placeholder="Add more context (optional)"></textarea>
         <button class="btn btn-filled" id="submitQA">Submit Question</button>
       </div>
@@ -69,6 +70,17 @@
       { id: 2, name: "Sarah", question: "How do you approach competition preparation?", details: "", date: "2026-11-18", answer: "Focus on your A-game positions in the final weeks. Visualize matches and keep a consistent warm-up routine. Don't try to learn new techniques right before the event." }
     ];
 
+    
+    function renderVideo(url) {
+      if (!url) return '';
+      let embed = '';
+      if (url.includes('youtube.com') || url.includes('youtu.be')) {
+        let id = url.includes('youtu.be') ? url.split('/').pop().split('?')[0] : url.split('v=')[1]?.split('&')[0];
+        if (id) embed = `<div style="position:relative; padding-bottom:56.25%; height:0; margin:15px 0;"><iframe src="https://www.youtube.com/embed/${id}" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allowfullscreen></iframe></div>`;
+      }
+      return embed || `<p style="margin:10px 0;"><a href="${url}" target="_blank" style="color:#000; text-decoration:underline;">▶ Watch video</a></p>`;
+    }
+
     function saveQA() {
       localStorage.setItem('lucaQA', JSON.stringify(questions));
     }
@@ -85,6 +97,7 @@
           </div>
           <div style="padding: 20px 25px;">
             ${q.details ? `<p style="margin-bottom: 15px; color: #555;">${q.details}</p>` : ''}
+            ${q.video ? renderVideo(q.video) : ''}
             ${q.answer ? `<div style="background:#f8f8f8; padding: 15px; border-left: 3px solid #000;"><strong>Luca:</strong> ${q.answer}</div>` : '<p style="color:#888; font-style:italic;">Waiting for answer...</p>'}
           </div>
         </div>
@@ -95,11 +108,13 @@
       const name = document.getElementById('qaName').value.trim() || 'Anonymous';
       const question = document.getElementById('qaQuestion').value.trim();
       const details = document.getElementById('qaDetails').value.trim();
+      const video = document.getElementById('qaVideo').value.trim();
       if (!question) return alert('Please enter a question');
-      questions.push({ id: Date.now(), name, question, details, date: new Date().toISOString().split('T')[0], answer: null });
+      questions.push({ id: Date.now(), name, question, details, video, date: new Date().toISOString().split('T')[0], answer: null });
       saveQA();
       document.getElementById('qaQuestion').value = '';
       document.getElementById('qaDetails').value = '';
+      document.getElementById('qaVideo').value = '';
       renderQA();
     });
 
