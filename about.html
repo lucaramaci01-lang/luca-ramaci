@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Luca Ramaci</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="index.html" class="logo">LUCA <span>RAMACI</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="index.html#videos">Videos</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="qa.html">Q&A</a></li>
+        <li><a href="forum.html">Community</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="mobile-toggle" id="mobileToggle">☰</button>
+    </div>
+  </nav>
+
+  <section class="hero" style="height: 60vh; min-height: 400px;">
+    <img src="images/luca-thumbs-up.jpg" alt="Luca Ramaci">
+    <div class="hero-content">
+      <h1>About</h1>
+      <p>The Journey</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2>Who is Luca Ramaci</h2>
+          <p>I started Brazilian Jiu-Jitsu as a young kid in Argentina. What began as a passion quickly became a lifestyle. Years of consistent training, competition, and learning under high-level instruction brought me to Art of Jiu Jitsu in California.</p>
+          <p>In 2025 I received my black belt under Professor Gui Mendes and the AOJ team — a milestone that felt both surreal and inevitable after more than a decade on the mats. From juvenile blue belt in the pyramid at Worlds in 2017 to competing as a black belt years later, the journey has been built on fundamentals, discipline, and continuous refinement.</p>
+          <p>Today I teach at AOJ Mission Viejo, where I help beginners build confidence and fundamentals, support competitive athletes refine their games, and run early-morning sessions with the 6AM crew. Teaching has become one of the most rewarding parts of my journey.</p>
+          <p>I compete regularly on the IBJJF circuit, including events such as San Diego, Columbus, Denver, and Chicago Opens, while continuing to develop my game under the AOJ culture. Whether you're stepping on the mat for the first time or preparing for your next major competition, the goal is the same: consistent improvement through precise, intentional training.</p>
+          <h3 style="margin-top: 2rem; font-weight: 400; letter-spacing: 1px;">Results & Experience</h3>
+          <ul style="margin: 1rem 0 1.5rem 1.2rem; color: #444; line-height: 1.8;">
+            <li>Black belt under Gui Mendes / AOJ (2025)</li>
+            <li>Active IBJJF competitor (gi and no-gi)</li>
+            <li>Multiple medals across colored and black belt divisions</li>
+            <li>Teaching experience at AOJ Mission Viejo (beginners through competitive athletes)</li>
+            <li>Seminar and workshop instructor</li>
+            <li>Focus on fundamentals, positional control, and competition preparation</li>
+          </ul>
+        </div>
+        <div>
+          <img src="images/luca-group-mats.jpg" alt="Training at AOJ">
+        </div>
+      </div>
+
+      <div style="margin-top: 80px; text-align: center;">
+        <h3 style="font-weight: 400; letter-spacing: 2px; margin-bottom: 30px;">COMPETITION HIGHLIGHTS</h3>
+        <div class="stats" style="justify-content: center;">
+          <div class="stat">
+            <strong>Black</strong>
+            <span>Belt 2025</span>
+          </div>
+          <div class="stat">
+            <strong>IBJJF</strong>
+            <span>Competitor</span>
+          </div>
+          <div class="stat">
+            <strong>AOJ</strong>
+            <span>Mission Viejo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="index.html" class="logo">LUCA RAMACI</a>
+    <div class="social-links">
+      <a href="https://instagram.com/lucaramaci" target="_blank">Instagram</a>
+      <a href="mailto:lucaramaci.bjj@gmail.com">Email</a>
+    </div>
+    <p>© 2026 Luca Ramaci</p>
+  </footer>
+
+  <script>
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('active');
+    });
+  </script>
+</body>
+</html>
