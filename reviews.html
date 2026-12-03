@@ -76,25 +76,55 @@
     <p>© 2026 Luca Ramaci · Reviews are stored locally in your browser</p>
   </footer>
 
+  <script src="js/supabase-config.js"></script>
   <script>
     document.getElementById('mobileToggle').addEventListener('click', () => {
       document.getElementById('navLinks').classList.toggle('active');
     });
 
-    let reviews = JSON.parse(localStorage.getItem('lucaReviews')) || [];
-
-    function saveReviews() {
-      localStorage.setItem('lucaReviews', JSON.stringify(reviews));
+    
+    async function loadReviews() {
+      try {
+        const data = await sbFetch('reviews', { query: '?order=created_at.desc' });
+        return data || [];
+      } catch (e) {
+        console.log('Using local fallback', e);
+        return JSON.parse(localStorage.getItem('lucaReviews')) || [];
+      }
     }
 
-    function renderReviews() {
+    async function saveReview(review) {
+      try {
+        await sbFetch('reviews', { method: 'POST', body: review });
+        return true;
+      } catch (e) {
+        console.log('Save failed, using local', e);
+        let local = JSON.parse(localStorage.getItem('lucaReviews')) || [];
+        local.push(review);
+        localStorage.setItem('lucaReviews', JSON.stringify(local));
+        return false;
+      }
+    }
+
+    async function renderReviews() {
+      const reviews = await loadReviews();
       const container = document.getElementById('reviewsList');
-      container.innerHTML = reviews.slice().reverse().map(r => `
+      if (!reviews.length) {
+        container.innerHTML = '<p style="color:#888;">No reviews yet. Be the first to leave one.</p>';
+        return;
+      }
+      container.innerHTML = reviews.map(r => `
         <div class="testimonial">
           <div style="color: #000; font-size: 1.1rem; margin-bottom: 8px;">${'★'.repeat(r.stars || 5)}${'☆'.repeat(5 - (r.stars || 5))}</div>
           <p>${r.text}</p>
           <div class="testimonial-author">
             ${r.name}
+            <span>${r.type} · ${(r.created_at || r.date || '').split('T')[0]}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
             <span>${r.type} · ${r.date}</span>
           </div>
         </div>
@@ -127,15 +157,16 @@
     // Initialize stars to 5
     starEls.forEach(s => s.style.color = '#000');
 
-    document.getElementById('submitReview').addEventListener('click', () => {
+    document.getElementById('submitReview').addEventListener('click', async () => {
       const name = document.getElementById('reviewName').value.trim() || 'Anonymous';
       const type = document.getElementById('reviewType').value;
       const text = document.getElementById('reviewText').value.trim();
       const stars = parseInt(document.getElementById('reviewStars').value) || 5;
       if (!text) return alert('Please write a review');
-      reviews.push({ name, type, text, stars, date: new Date().toISOString().split('T')[0] });
-      saveReviews();
+      const review = { name, type, text, stars, date: new Date().toISOString().split('T')[0] };
+      const ok = await saveReview(review);
       document.getElementById('reviewText').value = '';
+      if (!ok) alert('Saved locally. Set up Supabase for public reviews.');
       renderReviews();
     });
 
