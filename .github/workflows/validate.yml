@@ -1,0 +1,39 @@
+name: Validate Site
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check HTML files exist
+        run: |
+          for f in index.html about.html services.html contact.html forum.html reviews.html qa.html; do
+            if [ ! -f "$f" ]; then
+              echo "Missing $f"
+              exit 1
+            fi
+            echo "OK: $f"
+          done
+
+      - name: Basic HTML structure check
+        run: |
+          for f in *.html; do
+            if ! grep -q "</html>" "$f"; then
+              echo "Warning: $f may be incomplete"
+            fi
+          done
+
+      - name: Check CSS exists
+        run: |
+          if [ ! -f css/style.css ]; then
+            echo "Missing css/style.css"
+            exit 1
+          fi
+          echo "CSS OK"
