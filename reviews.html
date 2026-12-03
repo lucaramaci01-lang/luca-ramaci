@@ -50,6 +50,16 @@
           <option value="Training Experience">Training Experience</option>
           <option value="Online Training">Online Training</option>
         </select>
+        
+        <div id="starRating" style="margin: 10px 0; font-size: 1.5rem; cursor: pointer;">
+          <span data-star="1">★</span>
+          <span data-star="2">★</span>
+          <span data-star="3">★</span>
+          <span data-star="4">★</span>
+          <span data-star="5">★</span>
+          <input type="hidden" id="reviewStars" value="5">
+        </div>
+
         <textarea id="reviewText" placeholder="How was your experience? What did you learn or improve?"></textarea>
         <button class="btn btn-filled" id="submitReview">Submit Review</button>
       </div>
@@ -80,6 +90,7 @@
       const container = document.getElementById('reviewsList');
       container.innerHTML = reviews.slice().reverse().map(r => `
         <div class="testimonial">
+          <div style="color: #000; font-size: 1.1rem; margin-bottom: 8px;">${'★'.repeat(r.stars || 5)}${'☆'.repeat(5 - (r.stars || 5))}</div>
           <p>${r.text}</p>
           <div class="testimonial-author">
             ${r.name}
@@ -89,12 +100,39 @@
       `).join('');
     }
 
+    // Star rating interaction
+    const starEls = document.querySelectorAll('#starRating span');
+    starEls.forEach(star => {
+      star.addEventListener('click', () => {
+        const val = parseInt(star.dataset.star);
+        document.getElementById('reviewStars').value = val;
+        starEls.forEach(s => {
+          s.style.color = parseInt(s.dataset.star) <= val ? '#000' : '#ccc';
+        });
+      });
+      star.addEventListener('mouseenter', () => {
+        const val = parseInt(star.dataset.star);
+        starEls.forEach(s => {
+          s.style.color = parseInt(s.dataset.star) <= val ? '#000' : '#ccc';
+        });
+      });
+    });
+    document.getElementById('starRating').addEventListener('mouseleave', () => {
+      const val = parseInt(document.getElementById('reviewStars').value);
+      starEls.forEach(s => {
+        s.style.color = parseInt(s.dataset.star) <= val ? '#000' : '#ccc';
+      });
+    });
+    // Initialize stars to 5
+    starEls.forEach(s => s.style.color = '#000');
+
     document.getElementById('submitReview').addEventListener('click', () => {
       const name = document.getElementById('reviewName').value.trim() || 'Anonymous';
       const type = document.getElementById('reviewType').value;
       const text = document.getElementById('reviewText').value.trim();
+      const stars = parseInt(document.getElementById('reviewStars').value) || 5;
       if (!text) return alert('Please write a review');
-      reviews.push({ name, type, text, date: new Date().toISOString().split('T')[0] });
+      reviews.push({ name, type, text, stars, date: new Date().toISOString().split('T')[0] });
       saveReviews();
       document.getElementById('reviewText').value = '';
       renderReviews();
