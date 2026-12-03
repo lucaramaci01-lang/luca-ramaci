@@ -1,0 +1,86 @@
+/* Luca Ramaci BJJ - Minimal AOJ-inspired design */
+:root {
+  --black: #0a0a0a;
+  --white: #ffffff;
+  --offwhite: #f8f8f8;
+  --gray: #888888;
+  --darkgray: #222222;
+  --accent: #c41e3a;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--white); color: var(--black); line-height: 1.6; font-size: 16px; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+
+nav { position: fixed; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); z-index: 1000; border-bottom: 1px solid #eee; padding: 0 5%; }
+.nav-container { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; height: 80px; }
+.logo { font-weight: 700; font-size: 1.4rem; letter-spacing: 2px; text-transform: uppercase; }
+.logo span { font-weight: 300; }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a { font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; font-weight: 500; transition: opacity 0.3s; }
+.nav-links a:hover { opacity: 0.6; }
+.mobile-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+
+.hero { height: 100vh; min-height: 600px; background: var(--black); color: var(--white); display: flex; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; }
+.hero img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.4; }
+.hero-content { position: relative; z-index: 2; max-width: 900px; padding: 0 20px; }
+.hero h1 { font-size: clamp(3rem, 8vw, 6rem); font-weight: 300; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 1rem; line-height: 1; }
+.hero p { font-size: 1.2rem; font-weight: 300; letter-spacing: 1px; margin-bottom: 2.5rem; opacity: 0.9; }
+
+.btn { display: inline-block; padding: 14px 36px; border: 1px solid currentColor; text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; font-weight: 500; transition: all 0.3s; background: transparent; color: inherit; cursor: pointer; }
+.btn:hover { background: var(--white); color: var(--black); }
+.btn-filled { background: var(--white); color: var(--black); border-color: var(--white); }
+.btn-filled:hover { background: transparent; color: var(--white); }
+
+section { padding: 100px 5%; }
+.container { max-width: 1200px; margin: 0 auto; }
+.section-title { font-size: 2.5rem; font-weight: 300; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1rem; text-align: center; }
+.section-subtitle { text-align: center; color: var(--gray); margin-bottom: 4rem; font-weight: 300; letter-spacing: 1px; }
+
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2.5rem; }
+.stat strong { display: block; font-size: 2.5rem; font-weight: 300; }
+.stat span { font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; color: var(--gray); }
+
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
+.service-card { background: var(--offwhite); padding: 40px 30px; text-align: center; transition: transform 0.3s; }
+.service-card:hover { transform: translateY(-5px); }
+.service-card h3 { font-size: 1.4rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1rem; }
+
+.testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.testimonial { background: var(--white); padding: 40px 35px; border: 1px solid #eee; position: relative; }
+.testimonial::before { content: "\201C"; font-size: 4rem; line-height: 1; color: #ddd; position: absolute; top: 15px; left: 25px; font-family: Georgia, serif; }
+.testimonial p { font-size: 1.05rem; line-height: 1.7; color: #333; margin-bottom: 1.5rem; position: relative; z-index: 1; }
+.testimonial-author { font-weight: 500; }
+.testimonial-author span { display: block; font-weight: 300; font-size: 0.85rem; color: var(--gray); margin-top: 4px; letter-spacing: 1px; text-transform: uppercase; }
+
+.videos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+.video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #111; }
+.video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+.video-info h3 { font-size: 1.1rem; font-weight: 500; margin-bottom: 6px; }
+
+.forum-header { background: var(--black); color: var(--white); padding: 140px 5% 60px; text-align: center; }
+.forum-container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+.category { background: var(--offwhite); margin-bottom: 20px; border: 1px solid #eee; }
+.category-header { padding: 20px 25px; background: var(--black); color: var(--white); display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+.post-item { padding: 18px 25px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; transition: background 0.2s; }
+.post-item:hover { background: #f0f0f0; }
+.new-post-form, .reply-form { background: var(--offwhite); padding: 30px; margin: 20px 0; border: 1px solid #ddd; }
+.new-post-form input, .new-post-form textarea, .reply-form textarea, form input, form textarea, form select { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; font-family: inherit; font-size: 1rem; }
+
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+footer { background: var(--black); color: var(--white); padding: 60px 5% 30px; text-align: center; }
+.social-links { display: flex; justify-content: center; gap: 30px; margin: 2rem 0; }
+.social-links a { letter-spacing: 1px; text-transform: uppercase; font-size: 0.85rem; }
+
+@media (max-width: 768px) {
+  .nav-links { display: none; position: absolute; top: 80px; left: 0; right: 0; background: white; flex-direction: column; padding: 20px; border-bottom: 1px solid #eee; }
+  .nav-links.active { display: flex; }
+  .mobile-toggle { display: block; }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  section { padding: 60px 5%; }
+  .hero h1 { letter-spacing: 2px; }
+}
