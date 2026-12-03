@@ -10,6 +10,16 @@ const CATEGORIES = {
 let posts = JSON.parse(localStorage.getItem('lucaForumPosts')) || [];
 let currentThreadId = null;
 
+
+function renderVideo(url) {
+  if (!url) return '';
+  if (url.includes('youtube.com') || url.includes('youtu.be')) {
+    let id = url.includes('youtu.be') ? url.split('/').pop().split('?')[0] : (url.split('v=')[1] || '').split('&')[0];
+    if (id) return `<div style="position:relative; padding-bottom:56.25%; height:0; margin-top:15px;"><iframe src="https://www.youtube.com/embed/${id}" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allowfullscreen></iframe></div>`;
+  }
+  return `<p style="margin-top:10px;"><a href="${url}" target="_blank" style="color:#000; text-decoration:underline;">▶ Watch video</a></p>`;
+}
+
 function savePosts() {
   localStorage.setItem('lucaForumPosts', JSON.stringify(posts));
 }
@@ -104,7 +114,7 @@ function openThread(id) {
   content.innerHTML = `
     <h2 style="font-weight:400; margin-bottom:10px;">${post.title}</h2>
     <div class="post-meta" style="margin-bottom:20px;">Posted by <strong>${post.author}</strong> on ${post.date}</div>
-    <div style="background:#f8f8f8; padding:25px; margin-bottom:30px; line-height:1.7;">${post.content}</div>
+    <div style="background:#f8f8f8; padding:25px; margin-bottom:30px; line-height:1.7;">${post.content}${post.video ? renderVideo(post.video) : ""}</div>
     
     <h3 style="font-weight:500; margin-bottom:15px;">Replies (${post.replies.length})</h3>
     <div class="replies" id="repliesList">
@@ -162,11 +172,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const category = document.getElementById('postCategory').value;
     const content = document.getElementById('postContent').value.trim();
     if (!title || !content) return alert('Please fill title and content');
-    posts.push({ id: Date.now(), category, author, title, content, date: new Date().toISOString().split('T')[0], replies: [] });
+    const video = document.getElementById("postVideo") ? document.getElementById("postVideo").value.trim() : "";
+    posts.push({
+      video, id: Date.now(), category, author, title, content, date: new Date().toISOString().split('T')[0], replies: [] });
     savePosts();
     newPostForm.style.display = 'none';
     document.getElementById('postTitle').value = '';
     document.getElementById('postContent').value = '';
+    if (document.getElementById('postVideo')) document.getElementById('postVideo').value = '';
     renderCategories();
   });
 });
