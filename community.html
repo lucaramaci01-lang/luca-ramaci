@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join the Community | Luca Ramaci</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="index.html" class="logo">LUCA <span>RAMACI</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="index.html#videos">Videos</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="qa.html">Q&A</a></li>
+        <li><a href="forum.html">Forum</a></li>
+        <li><a href="community.html">Join</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="mobile-toggle" id="mobileToggle">☰</button>
+    </div>
+  </nav>
+
+  <section class="hero" style="height: 40vh; min-height: 300px;">
+    <div class="hero-content">
+      <h1>Join the Community</h1>
+      <p>Techniques · Advice · Questions & Answers</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Become Part of the Community</h3>
+          <p>Sign up to receive techniques, training advice, and answers to common questions. You’ll be part of the online community where we share ideas, solve problems, and keep progressing.</p>
+          
+          <div class="contact-links">
+            <a href="forum.html">
+              <strong>Forum</strong> — Discuss techniques and share your journey
+            </a>
+            <a href="qa.html">
+              <strong>Q&A</strong> — Ask questions and get answers
+            </a>
+            <a href="https://instagram.com/lucaramaci" target="_blank">
+              <strong>Instagram</strong> — @lucaramaci
+            </a>
+          </div>
+
+          <p style="margin-top: 40px; color: #666; font-size: 0.95rem;">
+            Free to join. No spam. Only useful BJJ content and community updates.
+          </p>
+        </div>
+
+        <div>
+          <form id="communityForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <select name="interest">
+              <option value="">What are you most interested in?</option>
+              <option value="Techniques">Techniques & Breakdowns</option>
+              <option value="Advice">Training Advice</option>
+              <option value="Q&A">Questions & Answers</option>
+              <option value="All">All of the above</option>
+            </select>
+            <textarea name="message" placeholder="Anything you’d like to share? (optional)"></textarea>
+            <input type="hidden" name="_subject" value="New Community Signup">
+            <button type="submit" class="btn btn-filled" style="width: 100%;">Join the Community</button>
+          </form>
+          <p id="formMessage" style="font-size: 0.85rem; color: #666; margin-top: 15px; text-align: center;"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="logo">LUCA <span>RAMACI</span></div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="forum.html">Forum</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Luca Ramaci. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('mobileToggle').addEventListener('click', function() {
+      document.getElementById('navLinks').classList.toggle('active');
+    });
+
+    // Simple client-side feedback (works even before Formspree is set up)
+    document.getElementById('communityForm').addEventListener('submit', function(e) {
+      const form = this;
+      const msg = document.getElementById('formMessage');
+      if (form.action.includes('YOUR_FORM_ID')) {
+        e.preventDefault();
+        msg.textContent = 'Form not yet activated. For now, email lucaramaci.bjj@gmail.com or DM @lucaramaci on Instagram.';
+        msg.style.color = '#c00';
+      }
+    });
+  </script>
+</body>
+</html>
