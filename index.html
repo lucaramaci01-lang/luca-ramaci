@@ -6,6 +6,15 @@
   <title>Luca Ramaci | Brazilian Jiu-Jitsu</title>
   <link rel="stylesheet" href="css/style.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    @media (max-width: 800px) {
+      .container[style*="grid-template-columns: 1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+
 </head>
 <body>
   <nav>
@@ -36,57 +45,44 @@
   </section>
 
 
-  <!-- Free Consultation -->
-  <section id="consultation" style="background: #000; color: #fff; padding: 60px 0;">
-    <div class="container" style="max-width: 700px; text-align: center;">
-      <h2 style="font-weight: 500; font-size: 1.8rem; margin-bottom: 10px;">Book a Free Consultation</h2>
-      <p style="opacity: 0.8; margin-bottom: 30px;">Classes, training, privates, or any questions. Leave your info — call, video call, or message.</p>
-      <form action="mailto:lucaramaci.bjj@gmail.com" method="post" enctype="text/plain" style="display: grid; gap: 12px;">
-        <input type="text" name="name" placeholder="Your Name" required style="padding: 14px; border: none; border-radius: 4px; font-size: 1rem;">
-        <input type="email" name="email" placeholder="Your Email" required style="padding: 14px; border: none; border-radius: 4px; font-size: 1rem;">
-        <input type="tel" name="phone" placeholder="Phone (optional)" style="padding: 14px; border: none; border-radius: 4px; font-size: 1rem;">
-        <select name="method" style="padding: 14px; border: none; border-radius: 4px; font-size: 1rem;">
-          <option value="Call">Prefer a Call</option>
-          <option value="Video Call">Prefer a Video Call</option>
-          <option value="Message">Prefer a Message</option>
-        </select>
-        <textarea name="message" placeholder="What are you interested in? (classes, training, private, seminar...)" style="padding: 14px; border: none; border-radius: 4px; font-size: 1rem; min-height: 80px;"></textarea>
-        <button type="submit" class="btn btn-filled" style="background: #fff; color: #000; padding: 14px; font-weight: 500;">Book Free Consultation</button>
-      </form>
-      <p style="font-size: 0.8rem; opacity: 0.6; margin-top: 15px;">Or DM @lucaramaci on Instagram</p>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <h2 class="section-title">The Art</h2>
-      <p class="section-subtitle">Precision. Discipline. Continuous Refinement.</p>
-      <div class="about-grid">
-        <div>
-          <img src="images/luca-teaching-kids.jpg" alt="Teaching at AOJ">
-        </div>
-        <div class="about-text">
-          <h2>Gui Mendes Black Belt · AOJ</h2>
-          <p>From Argentina to the mats of Art of Jiu Jitsu Mission Viejo. Over a decade dedicated to the art — competing at the highest levels and now guiding the next generation of practitioners.</p>
-          <p>Teaching is the natural evolution of my journey. Every class, private, seminar, and camp is built on the same fundamentals that elevated my game and the AOJ culture.</p>
-          <div class="stats">
-            <div class="stat">
-              <strong>11+</strong>
-              <span>Years</span>
-            </div>
-            <div class="stat">
-              <strong>Black</strong>
-              <span>Belt</span>
-            </div>
-            <div class="stat">
-              <strong>AOJ</strong>
-              <span>Mission Viejo</span>
-            </div>
-          </div>
+  <!-- Consultation + The Art side by side -->
+  <section style="padding: 60px 0;">
+    <div class="container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;">
+      <!-- Left: Free Consultation -->
+      <div id="consultation" style="background: #000; color: #fff; padding: 40px; border-radius: 8px;">
+        <h2 style="font-weight: 500; font-size: 1.5rem; margin-bottom: 10px;">Book a Free Consultation</h2>
+        <p style="opacity: 0.8; margin-bottom: 20px; font-size: 0.95rem;">Classes, training, privates, or any questions. Leave your info — call, video call, or message.</p>
+        <form action="mailto:lucaramaci.bjj@gmail.com" method="post" enctype="text/plain" style="display: grid; gap: 10px;">
+          <input type="text" name="name" placeholder="Your Name" required style="padding: 12px; border: none; border-radius: 4px; font-size: 1rem;">
+          <input type="email" name="email" placeholder="Your Email" required style="padding: 12px; border: none; border-radius: 4px; font-size: 1rem;">
+          <input type="tel" name="phone" placeholder="Phone (optional)" style="padding: 12px; border: none; border-radius: 4px; font-size: 1rem;">
+          <select name="method" style="padding: 12px; border: none; border-radius: 4px; font-size: 1rem;">
+            <option value="Call">Prefer a Call</option>
+            <option value="Video Call">Prefer a Video Call</option>
+            <option value="Message">Prefer a Message</option>
+          </select>
+          <textarea name="message" placeholder="What are you interested in?" style="padding: 12px; border: none; border-radius: 4px; font-size: 1rem; min-height: 70px;"></textarea>
+          <button type="submit" class="btn btn-filled" style="background: #fff; color: #000; padding: 12px; font-weight: 500;">Book Free Consultation</button>
+        </form>
+        <p style="font-size: 0.8rem; opacity: 0.6; margin-top: 12px;">Or DM @lucaramaci on Instagram</p>
+      </div>
+      <!-- Right: The Art / Info -->
+      <div style="padding: 20px 0;">
+        <h2 class="section-title" style="text-align: left; margin-bottom: 15px;">The Art</h2>
+        <p class="section-subtitle" style="text-align: left; margin-bottom: 20px;">Precision. Discipline. Continuous Refinement.</p>
+        <img src="images/luca-teaching-kids.jpg" alt="Teaching at AOJ" style="width: 100%; border-radius: 8px; margin-bottom: 20px;">
+        <h3 style="font-weight: 500; margin-bottom: 10px;">Gui Mendes Black Belt · AOJ</h3>
+        <p style="color: #555; margin-bottom: 15px;">From Argentina to the mats of Art of Jiu Jitsu Mission Viejo. Over a decade dedicated to the art — competing at the highest levels and now guiding the next generation of practitioners.</p>
+        <div class="stats" style="display: flex; gap: 30px;">
+          <div class="stat"><strong>11+</strong><span>Years</span></div>
+          <div class="stat"><strong>Black</strong><span>Belt</span></div>
+          <div class="stat"><strong>AOJ</strong><span>Mission Viejo</span></div>
         </div>
       </div>
     </div>
   </section>
+
+
 
   <section style="background: var(--offwhite);">
     <div class="container">
