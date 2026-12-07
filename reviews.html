@@ -73,7 +73,7 @@
       <a href="https://instagram.com/lucaramaci" target="_blank">Instagram</a>
       <a href="mailto:lucaramaci.bjj@gmail.com">Email</a>
     </div>
-    <p>© 2026 Luca Ramaci · Reviews are stored locally in your browser</p>
+    <p>© 2026 Luca Ramaci · Reviews are public</p>
   </footer>
 
   <script src="js/supabase-config.js"></script>
@@ -120,12 +120,6 @@
           <div class="testimonial-author">
             ${r.name}
             <span>${r.type} · ${(r.created_at || r.date || '').split('T')[0]}</span>
-          </div>
-        </div>
-      `).join('');
-    }
-
-            <span>${r.type} · ${r.date}</span>
           </div>
         </div>
       `).join('');
